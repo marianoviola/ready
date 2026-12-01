@@ -33,7 +33,9 @@ test("release ZIP is complete, licensed, versioned and repeatable", async () => 
   assert.deepEqual(manifest.optional_host_permissions, ["http://*/*", "https://*/*"]);
   assert.equal(manifest.content_security_policy.extension_pages, "script-src 'self'; object-src 'self'");
   assert.ok(manifest.description.length <= 132, "Store summary exceeds the manifest limit.");
-  for (const icon of Object.values(manifest.icons)) assert.ok(entries.includes(icon));
+  for (const icon of [...Object.values(manifest.icons), ...Object.values(manifest.action.default_icon)]) {
+    assert.ok(entries.includes(icon), `Missing icon: ${icon}`);
+  }
   const html = readEntry("sidebar.html");
   for (const match of html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)) {
     assert.ok(entries.includes(match[1].replace(/^\//, "")), `Missing asset ${match[1]}`);
