@@ -334,6 +334,7 @@ The service worker holds no required in-memory state. Every operation reads or w
 | `storage` | Store local preferences such as bookmark destination and carry a one-time resume request across opening a new tab. |
 | `contextMenus` | Save a page or selected passage from the page menu. |
 | `favicon` | Display website icons from the browser's favicon service in Sources. |
+| `offscreen` | Match the toolbar icon to the browser's light or dark color scheme while the sidebar is closed. |
 | Optional `http://*/*`, `https://*/*` | Granted per site at user request for progress, highlights, and resume. |
 
 Ready cannot run on browser-internal pages such as `edge://` URLs. Site access can be reviewed or revoked in Edge's extension settings.

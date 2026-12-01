@@ -118,6 +118,7 @@ their reading progress, annotations, and related organization data locally.
 | `sidePanel` | Display the reading library and controls in the Edge sidebar. |
 | `storage` | Store local preferences such as the save destination, view controls, and cleanup settings. Reading records are stored in IndexedDB. |
 | `favicon` | Display website icons through the browser's favicon service. |
+| `offscreen` | Observe the browser's light or dark color scheme to update the toolbar icon while the sidebar is closed. |
 | Optional `http://*/*`, `https://*/*` | Request access to a specific website when the user saves or opens an article, so the reading layer can track progress and restore annotations there. Broad patterns allow users to choose their own sites; they do not grant all-site access at installation. |
 
 ### Data-use explanation for reviewers
