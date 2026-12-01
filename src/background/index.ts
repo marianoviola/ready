@@ -13,10 +13,8 @@ import type { Annotation, Article } from "../domain/types";
 import { statusAfterActivity, transitionStatus } from "../domain/status";
 import { normalizeUrl } from "../domain/url";
 import { enforceReadingRetention, saveReadingRetention } from "../browser/reading-retention";
-import { startToolbarThemeWatcher, updateToolbarIcon } from "./toolbar-icon";
 
 chrome.runtime.onInstalled.addListener(async () => {
-  startToolbarThemeWatcher();
   await chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
   chrome.contextMenus.create({
     id: "ready-save-page",
@@ -32,7 +30,6 @@ chrome.runtime.onInstalled.addListener(async () => {
 });
 
 chrome.runtime.onStartup.addListener(() => {
-  startToolbarThemeWatcher();
   void enforceReadingRetention().catch((error: unknown) =>
     console.error("Ready could not clean up the reading list.", error)
   );
@@ -77,13 +74,9 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
 chrome.runtime.onMessage.addListener(
   (
     request: ReadyRequest,
-    sender,
+    _sender,
     sendResponse: (response: ReadyResponse) => void
   ) => {
-    if (updateToolbarIcon(request, sender)) {
-      sendResponse({ ok: true });
-      return;
-    }
     void handleMessage(request)
       .then(sendResponse)
       .catch((error: unknown) =>
