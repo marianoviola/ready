@@ -36,6 +36,9 @@ test("release ZIP is complete, licensed, versioned and repeatable", async () => 
   for (const icon of [...Object.values(manifest.icons), ...Object.values(manifest.action.default_icon)]) {
     assert.ok(entries.includes(icon), `Missing icon: ${icon}`);
   }
+  for (const asset of ["toolbar-theme.html", "toolbar-theme.js", "icons/ready-toolbar-dark-16.png", "icons/ready-toolbar-dark-32.png"]) {
+    assert.ok(entries.includes(asset), `Missing toolbar theme asset: ${asset}`);
+  }
   const html = readEntry("sidebar.html");
   for (const match of html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)) {
     assert.ok(entries.includes(match[1].replace(/^\//, "")), `Missing asset ${match[1]}`);

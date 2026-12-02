@@ -32,6 +32,7 @@
     "bookmarks",
     "contextMenus",
     "favicon",
+    "offscreen",
     "sidePanel",
     "storage",
     "scripting",
